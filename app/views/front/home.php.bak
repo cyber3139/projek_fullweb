@@ -1,0 +1,25 @@
+<?php
+include __DIR__ . '/../layouts/header.php';
+?>
+
+<div class="page-wrapper">
+  
+    <!-- Sidebar kiri -->
+    <aside class="sidebar-left">
+      <?php include __DIR__ . '/sidebar_left.php'; ?>
+    </aside>
+
+    <!-- Konten utama -->
+    <main class="content-main">
+      <?php include __DIR__ . '/content_home.php'; ?>
+    </main>
+
+    <!-- Sidebar kanan -->
+    <aside class="sidebar-right">
+      <?php include __DIR__ . '/sidebar_right.php'; ?>
+    </aside>
+</div>
+
+<?php
+include __DIR__ . '/../layouts/footer.php';
+?>

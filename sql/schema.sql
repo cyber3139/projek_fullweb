@@ -1,0 +1,61 @@
+CREATE TABLE users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(120) NOT NULL,
+  email VARCHAR(160) NOT NULL UNIQUE,
+  password_hash VARCHAR(255) NOT NULL,
+  role ENUM('admin','publisher','shopkeeper') NOT NULL DEFAULT 'publisher',
+  status ENUM('active','suspended') NOT NULL DEFAULT 'active',
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE news (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  title VARCHAR(200) NOT NULL,
+  slug VARCHAR(220) NOT NULL UNIQUE,
+  excerpt VARCHAR(300),
+  content MEDIUMTEXT NOT NULL,
+  cover_image VARCHAR(255),
+  status ENUM('draft','published') DEFAULT 'draft',
+  published_at DATETIME NULL,
+  author_id INT NOT NULL,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  FOREIGN KEY (author_id) REFERENCES users(id)
+);
+
+CREATE TABLE testimonials (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  author_name VARCHAR(160) NOT NULL,
+  author_role VARCHAR(120),
+  content TEXT NOT NULL,
+  rating TINYINT CHECK (rating BETWEEN 1 AND 5),
+  is_featured TINYINT(1) DEFAULT 0,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE market_items (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(200) NOT NULL,
+  sku VARCHAR(80) NOT NULL UNIQUE,
+  description TEXT,
+  price DECIMAL(12,2) NOT NULL DEFAULT 0,
+  stock INT NOT NULL DEFAULT 0,
+  image VARCHAR(255),
+  status ENUM('active','inactive') DEFAULT 'active',
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE settings (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  site_name VARCHAR(160) NOT NULL,
+  tagline VARCHAR(200),
+  logo VARCHAR(255),
+  contact_email VARCHAR(160),
+  contact_phone VARCHAR(60),
+  updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+INSERT INTO settings (site_name, tagline) VALUES ('Nama Perusahaan', 'Tagline perusahaan Anda');
